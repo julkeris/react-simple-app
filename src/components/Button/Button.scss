@@ -1,0 +1,283 @@
+@use 'sass:map';
+
+$button-colors: (
+  'primary': (
+    bg: #3b6cf6,
+    hover: #2d5ce0,
+    active: #224cc6,
+    border: #3b6cf6,
+    text: #ffffff,
+    outline-text: #4c7bff,
+    outline-hover-text: #ffffff,
+    focus-ring: rgba(59, 108, 246, 0.45),
+  ),
+  'secondary': (
+    bg: #6c757d,
+    hover: #5c636a,
+    active: #4e545a,
+    border: #6c757d,
+    text: #ffffff,
+    outline-text: #9aa2aa,
+    outline-hover-text: #ffffff,
+    focus-ring: rgba(108, 117, 125, 0.45),
+  ),
+  'success': (
+    bg: #3f8454,
+    hover: #336f45,
+    active: #295c39,
+    border: #3f8454,
+    text: #ffffff,
+    outline-text: #52b16e,
+    outline-hover-text: #ffffff,
+    focus-ring: rgba(63, 132, 84, 0.45),
+  ),
+  'danger': (
+    bg: #c94043,
+    hover: #b13336,
+    active: #99292c,
+    border: #c94043,
+    text: #ffffff,
+    outline-text: #e35659,
+    outline-hover-text: #ffffff,
+    focus-ring: rgba(201, 64, 67, 0.45),
+  ),
+  'warning': (
+    bg: #e8be42,
+    hover: #d8ae32,
+    active: #c49b24,
+    border: #e8be42,
+    text: #111111,
+    outline-text: #e8be42,
+    outline-hover-text: #111111,
+    focus-ring: rgba(232, 190, 66, 0.45),
+  ),
+  'info': (
+    bg: #64c2ec,
+    hover: #4db4e2,
+    active: #39a2d1,
+    border: #64c2ec,
+    text: #111111,
+    outline-text: #64c2ec,
+    outline-hover-text: #111111,
+    focus-ring: rgba(100, 194, 236, 0.45),
+  ),
+  'light': (
+    bg: #f8f9fa,
+    hover: #e2e6ea,
+    active: #d3d9df,
+    border: #f8f9fa,
+    text: #111111,
+    outline-text: #f8f9fa,
+    outline-hover-text: #111111,
+    focus-ring: rgba(248, 249, 250, 0.4),
+  ),
+  'dark': (
+    bg: #1b1f23,
+    hover: #101316,
+    active: #08090b,
+    border: #3b424a,
+    text: #ffffff,
+    outline-text: #adb5bd,
+    outline-hover-text: #ffffff,
+    focus-ring: rgba(173, 181, 189, 0.4),
+  ),
+);
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ui-btn {
+  --btn-focus-ring: rgba(59, 108, 246, 0.45);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 0.35rem;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.1s ease,
+    opacity 0.18s ease;
+
+  /* Sizes */
+  &--sm {
+    padding: 0.35rem 0.72rem;
+    font-size: 0.85rem;
+    gap: 0.4rem;
+
+    &.ui-btn--icon-only {
+      padding: 0.42rem;
+    }
+  }
+
+  &--md {
+    padding: 0.55rem 1.05rem;
+    font-size: 1rem;
+    gap: 0.5rem;
+
+    &.ui-btn--icon-only {
+      padding: 0.62rem;
+    }
+  }
+
+  &--lg {
+    padding: 0.78rem 1.45rem;
+    font-size: 1.15rem;
+    gap: 0.6rem;
+
+    &.ui-btn--icon-only {
+      padding: 0.85rem;
+    }
+  }
+
+  /* Layouts & shapes */
+  &--full-width {
+    display: flex;
+    width: 100%;
+  }
+
+  &--rounded {
+    border-radius: 0.85rem;
+  }
+
+  &--pill {
+    border-radius: 9999px;
+  }
+
+  /* Focus state */
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3.5px var(--btn-focus-ring);
+  }
+
+  /* Pressed reaction */
+  &:active:not(:disabled, .ui-btn--disabled),
+  &--pressed:not(:disabled, .ui-btn--disabled) {
+    transform: translateY(1px);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Inner elements */
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+
+    svg {
+      width: 1.1em;
+      height: 1.1em;
+    }
+  }
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__spinner {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: btn-spin 0.65s linear infinite;
+  }
+
+  /* Color variants */
+  @each $name, $palette in $button-colors {
+    &--#{$name} {
+      --btn-focus-ring: #{map.get($palette, focus-ring)};
+
+      background-color: map.get($palette, bg);
+      border-color: map.get($palette, border);
+      color: map.get($palette, text);
+
+      &:hover:not(:disabled, .ui-btn--disabled) {
+        background-color: map.get($palette, hover);
+        border-color: map.get($palette, hover);
+      }
+
+      &:active:not(:disabled, .ui-btn--disabled),
+      &.ui-btn--active:not(:disabled, .ui-btn--disabled),
+      &.ui-btn--pressed:not(:disabled, .ui-btn--disabled) {
+        background-color: map.get($palette, active);
+        border-color: map.get($palette, active);
+      }
+
+      &.ui-btn--outline {
+        background-color: transparent;
+        border-color: map.get($palette, border);
+        color: map.get($palette, outline-text);
+
+        &:hover:not(:disabled, .ui-btn--disabled) {
+          background-color: map.get($palette, bg);
+          border-color: map.get($palette, border);
+          color: map.get($palette, outline-hover-text);
+        }
+
+        &:active:not(:disabled, .ui-btn--disabled),
+        &.ui-btn--active:not(:disabled, .ui-btn--disabled),
+        &.ui-btn--pressed:not(:disabled, .ui-btn--disabled) {
+          background-color: map.get($palette, active);
+          border-color: map.get($palette, active);
+          color: map.get($palette, outline-hover-text);
+        }
+      }
+    }
+  }
+
+  /* Disabled & loading states */
+  &:disabled,
+  &--disabled {
+    opacity: 0.58;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  &--loading {
+    opacity: 0.8;
+    cursor: progress;
+  }
+}
+
+@media (max-width: 576px) {
+  .ui-btn {
+    &--md {
+      padding: 0.5rem 0.9rem;
+      font-size: 0.95rem;
+    }
+
+    &--lg {
+      padding: 0.68rem 1.2rem;
+      font-size: 1.05rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-btn {
+    transition: none;
+
+    &__spinner {
+      animation-duration: 1.4s;
+    }
+  }
+}

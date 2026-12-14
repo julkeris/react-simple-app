@@ -1,0 +1,15 @@
+.digital-clock {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &__time {
+    font-family: 'Orbitron', monospace;
+    font-size: 3.25rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: #111111;
+    user-select: none;
+  }
+}

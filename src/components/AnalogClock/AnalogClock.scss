@@ -1,0 +1,63 @@
+.analog-clock {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &__dial {
+    width: 260px;
+    height: 260px;
+    filter: drop-shadow(0 10px 24px rgba(17, 17, 17, 0.12));
+    user-select: none;
+  }
+
+  &__face {
+    fill: #fff8eb;
+    stroke: #111111;
+    stroke-width: 4;
+  }
+
+  &__tick {
+    stroke: #8a7f6d;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+
+    &--hour {
+      stroke: #111111;
+      stroke-width: 3;
+    }
+  }
+
+  &__number {
+    font-family: 'Orbitron', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    fill: #111111;
+  }
+
+  &__hand {
+    stroke-linecap: round;
+
+    &--hour {
+      stroke: #111111;
+      stroke-width: 6;
+    }
+
+    &--minute {
+      stroke: #111111;
+      stroke-width: 4;
+    }
+
+    &--second {
+      stroke: #c93b2b;
+      stroke-width: 2;
+    }
+  }
+
+  &__center-outer {
+    fill: #111111;
+  }
+
+  &__center-inner {
+    fill: #c93b2b;
+  }
+}

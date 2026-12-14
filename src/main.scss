@@ -1,0 +1,22 @@
+@use './assets/fonts/font-montserrat';
+@use './assets/fonts/font-orbitron';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+  background-color: #ffebcd;
+  color: #111111;
+  font-family: 'Montserrat', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
